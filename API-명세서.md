@@ -71,8 +71,8 @@ POST /api/auth/register
     "__v": 0
 }
 ```
-`status 409` > 이메일 중복  
-`status 500` > 서버 에러
+`status 409` > 이메일 중복 Conflict  
+`status 500` > 서버 에러 Internal Server Error
   
   
 # 코드
@@ -80,11 +80,77 @@ POST /api/auth/register
 ## 코드로 상대방 찾기
 
 ```javascript
-POST /api/code/:code
+GET /api/code/:code
 ```  
   
 ## 커플셋 추가
 
 ```javascript
 POST /api/code/create
+```  
+  
+  
+# 캘린더
+
+## 캘린더 필터 추가
+
+```javascript
+POST /api/calendars
+```  
+  
+## 캘린더 필터 리스트 조회
+
+```javascript
+GET /api/calendars
+```  
+  
+## 캘린더 필터 조회
+
+```javascript
+GET /api/calendars/:calendarsId
+```  
+  
+## 캘린더 필터 수정
+
+```javascript
+PUT /api/calendars/:calendarsId
+```  
+  
+## 캘린더 필터 삭제
+
+```javascript
+DELETE /api/calendars/:calendarsId
+```  
+  
+  
+# 스케쥴
+
+## 스케쥴 추가
+
+```javascript
+POST /api/schedule
+```  
+  
+## 스케쥴 리스트 조회
+
+```javascript
+GET /api/schedule
+```  
+  
+## 스케쥴 조회
+
+```javascript
+GET /api/schedule/:scheduleId
+```  
+  
+## 스케쥴 수정
+
+```javascript
+PUT /api/schedule/:schedulesId
+```  
+  
+## 스케쥴 삭제
+
+```javascript
+DELETE /api/schedule/:scheduleId
 ```  
