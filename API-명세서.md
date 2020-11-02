@@ -40,7 +40,8 @@
 POST /api/auth/register
 ```
 
-- Request(Parameter)
+- Request  
+
 ```json
 {
     "email": "example@example.com",
@@ -50,7 +51,7 @@ POST /api/auth/register
 }
 ```
 
-- Response(JSON)  
+- Response  
   
 `status 200` > 회원가입 성공
 ```json
@@ -62,7 +63,7 @@ POST /api/auth/register
         "coupleProfile1": "",
         "coupleProfile2": ""
     },
-    "_id": "abc",
+    "_id": "abc123",
     "email": "example@example.com",
     "birthday": "1997-12-23T00:00:00.000Z",
     "name": "고길동",
@@ -82,13 +83,58 @@ POST /api/auth/register
 ```javascript
 GET /api/code/:code
 ```  
+
+- Request
+
+```
+localhost:4000/api/code/123456
+```
+
+- Response(JSON) 
+  
+`status 200` > :code로 찾아온 회원정보
+```
+{
+    "updated_at": null,
+    "coupleId": 1234567,
+    "mainSetting": {
+        "coupleBackground": "",
+        "coupleProfile1": "",
+        "coupleProfile2": ""
+    },
+    "_id": "abc123",
+    "email": "example@example.com",
+    "birthday": "1997-12-23T00:00:00.000Z",
+    "name": "고길동",
+    "userCode": 654321,
+    "publishedDate": "2020-11-02T13:27:00.553Z",
+    "__v": 0
+}
+```  
+`status 401` > 상대방을 코드로 찾을 수 없음 Unauthorized
+
   
 ## 커플셋 추가
 
 ```javascript
 POST /api/code/create
 ```  
-  
+
+- Request  
+
+```
+{
+    id: "abc123"
+}
+```
+
+- Response
+`status 200` > 커플에게 커플셋 생성 (커플공유아이디, 서로의 정보 각자 회원정보에 업데이트)
+```
+{ message: "success" }
+```
+`status 401` > 로그인한 사용자, 상대방 사용자 둘 중 하나라도 없을경우 Unauthorized
+`status 500` > 서버 에러 Internal Server Error
   
 # 캘린더
 
