@@ -90,7 +90,7 @@ GET /api/code/:code
 localhost:4000/api/code/123456
 ```
 
-- Response(JSON) 
+- Response  
   
 `status 200` > :code로 찾아온 회원정보
 ```
@@ -129,12 +129,12 @@ POST /api/code/create
 ```
 
 - Response
-`status 200` > 커플에게 커플셋 생성 (커플공유아이디, 서로의 정보 각자 회원정보에 업데이트)
+`status 200` > 커플에게 커플셋 생성 (커플공유아이디, 서로의 정보 각자 회원정보에 업데이트)  
 ```
 { message: "success" }
 ```
-`status 401` > 로그인한 사용자, 상대방 사용자 둘 중 하나라도 없을경우 Unauthorized
-`status 500` > 서버 에러 Internal Server Error
+`status 401` > 로그인한 사용자, 상대방 사용자 둘 중 하나라도 없을경우 Unauthorized  
+`status 500` > 서버 에러 Internal Server Error  
   
 # 캘린더
 
