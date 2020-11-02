@@ -22,7 +22,7 @@
 POST /api/auth/register
 ```
 
-1. Request(JSON)
+- 1. Request(JSON)
 ```json
 {
     "updated_at": null,
@@ -42,7 +42,7 @@ POST /api/auth/register
 }
 ```
 
-1. Response(Parameter)
++ 1. Response(Parameter)
 
 ```json
 {
