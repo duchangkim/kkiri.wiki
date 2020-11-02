@@ -75,7 +75,8 @@ POST /api/auth/register
 `status 409` > 이메일 중복 Conflict  
 `status 500` > 서버 에러 Internal Server Error
   
-  
+---  
+
 # 코드
 
 ## 코드로 상대방 찾기
@@ -136,6 +137,8 @@ POST /api/code/create
 `status 401` > 로그인한 사용자, 상대방 사용자 둘 중 하나라도 없을경우 Unauthorized  
 `status 500` > 서버 에러 Internal Server Error  
   
+---
+
 # 캘린더
 
 ## 캘린더 필터 추가
@@ -168,6 +171,7 @@ PUT /api/calendars/:calendarsId
 DELETE /api/calendars/:calendarsId
 ```  
   
+---  
   
 # 스케쥴
 
@@ -200,3 +204,5 @@ PUT /api/schedule/:schedulesId
 ```javascript
 DELETE /api/schedule/:scheduleId
 ```  
+  
+---  
