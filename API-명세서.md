@@ -16,7 +16,7 @@
 
 # 회원
 
-가입
+## 가입
 
 ```javascript
 POST /api/auth/register
