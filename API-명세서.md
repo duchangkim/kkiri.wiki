@@ -51,7 +51,8 @@ POST /api/auth/register
 ```
 
 - Response(JSON)
-status 200 : 회원가입 성공
+
+`status 200` > 회원가입 성공
 
 _회원가입 성공 시_
 ```json
