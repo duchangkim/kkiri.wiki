@@ -56,6 +56,7 @@ POST /api/auth/register
 
 _회원가입 성공 시_
 ```json
++ 회원가입 성공 시
 {
     "updated_at": null,
     "coupleId": 1234567,
