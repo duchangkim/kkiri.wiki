@@ -40,7 +40,20 @@
 POST /api/auth/register
 ```
 
-1. Request(JSON)
+- Request(Parameter)
+```json
+{
+    "email": "example@example.com",
+    "password": " ",
+    "birthday": "1997-12-23",
+    "name": "도우너"
+}
+```
+
+- Response(JSON)
+status 200 : 회원가입 성공
+
+_회원가입 성공 시_
 ```json
 {
     "updated_at": null,
@@ -57,16 +70,5 @@ POST /api/auth/register
     "userCode": 654321,
     "publishedDate": "2020-11-02T13:27:00.553Z",
     "__v": 0
-}
-```
-
-1. Response(Parameter)
-
-```json
-{
-    "email": "example@example.com",
-    "password": "123",
-    "birthday": "1997-12-23",
-    "name": "도우너"
 }
 ```
