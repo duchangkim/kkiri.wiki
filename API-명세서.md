@@ -53,10 +53,8 @@ POST /api/auth/register
 - Response(JSON)
 
 `status 200` > 회원가입 성공
-
-_회원가입 성공 시_
 ```json
-+ 회원가입 성공 시
+`status 200`
 {
     "updated_at": null,
     "coupleId": 1234567,
@@ -74,3 +72,5 @@ _회원가입 성공 시_
     "__v": 0
 }
 ```
+`status 409` > 이메일 중복
+`status 500` > 서버 에러
