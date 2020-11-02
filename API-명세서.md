@@ -9,8 +9,8 @@
 </code>
 </pre>
 
-```diff
-- POST + /api/auth/register
+```javascript
+POST /api/auth/register
 ```
 
 1. Request
