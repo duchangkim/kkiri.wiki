@@ -28,7 +28,6 @@
     * [디데이 수정](#디데이-수정)
     * [디데이 삭제](#디데이-삭제)
 - [앨범](#앨범)
-- [채팅](#채팅)
 
 ---
 
@@ -58,6 +57,11 @@ POST /api/auth/register
 {
     "updated_at": null,
     "coupleId": 1234567,
+    "getTogetherDate": null,
+    "position": {
+        "latitude": 37.499771,
+        "longitude": 127.035168
+    }
     "mainSetting": {
         "coupleBackground": "",
         "coupleProfile1": "",
@@ -74,6 +78,56 @@ POST /api/auth/register
 ```
 `status 409` > 이메일 중복 Conflict  
 `status 500` > 서버 에러 Internal Server Error
+
+## 로그인
+
+- Request
+
+```json
+{
+    "email": "example@example.com",
+    "password": "123123"
+}
+```
+- Response
+
+`status 200` > 로그인 성공
+```json
+{
+    {
+    "updated_at": null,
+    "coupleId": 1234567,
+    "getTogetherDate": null,
+    "position": {
+        "latitude": 37.499771,
+        "longitude": 127.035168
+    }
+    "mainSetting": {
+        "coupleBackground": "",
+        "coupleProfile1": "",
+        "coupleProfile2": ""
+    },
+    "_id": "abc123",
+    "email": "example@example.com",
+    "birthday": "1997-12-23T00:00:00.000Z",
+    "name": "고길동",
+    "userCode": 654321,
+    "publishedDate": "2020-11-02T13:27:00.553Z",
+    "__v": 0
+}
+```
+`status 401` > 이메일 찾을 수 없을경우 Unauthorized
+```json
+{
+    "error" : "not found email"
+}
+``` 
+`status 401` > 비밀번호가 틀린경우 Unauthorized
+```json
+{
+    "error" : "wrong password"
+}
+``` 
   
 ---  
 
