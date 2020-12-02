@@ -260,8 +260,8 @@ POST /api/calendars
 ]
 ```
 
-`status 400` > request body 에러
-`status 500` > 서버 에러 Internal Server Error 
+`status 400` > request body 에러  
+`status 500` > 서버 에러 Internal Server Error   
   
 ## 캘린더 필터 리스트 조회
 
@@ -312,7 +312,7 @@ GET방식
 ]
 ```
 
-`status 500` > 서버 에러 Internal Server Error 
+`status 500` > 서버 에러 Internal Server Error   
 
   
 ## 캘린더 필터 수정
@@ -368,9 +368,9 @@ PUT /api/calendars/:calendarsId
 ]
 ```
 
-`status 400` > request body 에러
-`status 409` > 수정할 필터 인덱스 없음 Conflict
-`status 500` > 서버 에러 Internal Server Error 
+`status 400` > request body 에러  
+`status 409` > 수정할 필터 인덱스 없음 Conflict  
+`status 500` > 서버 에러 Internal Server Error   
   
 ## 캘린더 필터 삭제
 
@@ -413,7 +413,7 @@ DELETE /api/calendars/:calendarsId
 ]
 ```
 
-`status 409` > 삭제할 필터 인덱스 없음 Conflict
+`status 409` > 삭제할 필터 인덱스 없음 Conflict  
 `status 500` > 서버 에러 Internal Server Error 
 
 ---  
@@ -442,7 +442,7 @@ POST /api/schedule
 }
 ```
 
-`status 400` > 
+`status 400` >   
 `status 500` > 서버 에러 Internal Server Error 
   
 ## 스케쥴 리스트 조회
@@ -467,7 +467,7 @@ GET /api/schedule
 }
 ```
 
-`status 400` > 
+`status 400` >   
 `status 500` > 서버 에러 Internal Server Error 
 
 ## 스케쥴 조회
@@ -491,7 +491,7 @@ GET /api/schedule/:scheduleId
 }
 ```
 
-`status 400` > 
+`status 400` >   
 `status 500` > 서버 에러 Internal Server Error 
 
   
@@ -516,7 +516,7 @@ PUT /api/schedule/:schedulesId
 }
 ```
 
-`status 400` > 
+`status 400` >   
 `status 500` > 서버 에러 Internal Server Error 
 
   
@@ -541,7 +541,7 @@ DELETE /api/schedule/:scheduleId
 }
 ```
 
-`status 400` > 
+`status 400` >   
 `status 500` > 서버 에러 Internal Server Error 
 
   
