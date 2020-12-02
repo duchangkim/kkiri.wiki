@@ -10,13 +10,11 @@
 - [캘린더](#캘린더)
     * [캘린더 필터 추가](#캘린더-필터-추가)
     * [캘린더 필터 리스트 조회](#캘린더-필터-리스트-조회)
-    * [캘린더 필터 조회](#캘린더-필터-조회)
     * [캘린더 필터 수정](#캘린더-필터-수정)
     * [캘린더 필터 삭제](#캘린더-필터-삭제)
 - [스케쥴](#스케쥴)
     * [스케쥴 추가](#스케쥴-추가)
     * [스케쥴 리스트 조회](#스케쥴-리스트-조회)
-    * [스케쥴 조회](#스케쥴-조회)
     * [스케쥴 수정](#스케쥴-수정)
     * [스케쥴 삭제](#스케쥴-삭제)
 - [앨범](#앨범)
@@ -429,7 +427,15 @@ POST /api/schedule
 - Request
 ```json
 {
-
+    "calendarId": 2,
+    "category": "time",
+    "title": "테스트 스케쥴",
+    "location": "우리집",
+    "start": "2020-11-1",
+    "end": "2020-11-12",
+    "raw": {
+        "class": ""
+    }
 }
 ```
 
@@ -437,12 +443,26 @@ POST /api/schedule
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": 0
+    },
+    {
+        "id": "1",
+        "calendarId": 2,
+        "title": "테스트 스케쥴",
+        "start": "2020-10-31T15:00:00.000Z",
+        "end": "2020-11-12T00:00:00.000Z",
+        "category": "time",
+        "location": "우리집",
+        "raw": {
+            "class": ""
+        }
+    }
+]
 ```
 
-`status 400` >   
+`status 400` > request body 에러  
 `status 500` > 서버 에러 Internal Server Error 
   
 ## 스케쥴 리스트 조회
@@ -452,49 +472,33 @@ GET /api/schedule
 ```  
   
 - Request
-```json
-{
-
-}
-```
+GET방식
 
 - Response
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": 0
+    },
+    {
+        "id": "1",
+        "calendarId": 2,
+        "title": "테스트 스케쥴",
+        "start": "2020-10-31T15:00:00.000Z",
+        "end": "2020-11-12T00:00:00.000Z",
+        "category": "time",
+        "location": "우리집",
+        "raw": {
+            "class": ""
+        }
+    }
+]
 ```
-
-`status 400` >   
-`status 500` > 서버 에러 Internal Server Error 
-
-## 스케쥴 조회
-
-```javascript
-GET /api/schedule/:scheduleId
-```  
-- Request
-```json
-{
-
-}
-```
-
-- Response
-
-`status 200` > 성공
-```json
-{
-
-}
-```
-
-`status 400` >   
-`status 500` > 서버 에러 Internal Server Error 
-
   
+`status 500` > 서버 에러 Internal Server Error 
+
 ## 스케쥴 수정
 
 ```javascript
@@ -503,20 +507,39 @@ PUT /api/schedule/:schedulesId
 - Request
 ```json
 {
-
+    "calendarId": 1,
+    "title": "테스트 일정인데요 수정했어요"
 }
 ```
+(수정할 내용만 보내짐)
 
 - Response
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": 0
+    },
+    {
+        "id": "1",
+        "calendarId": 1,
+        "title": "테스트 일정인데요 수정했어요",
+        "isAllDay": null,
+        "start": "2020-10-31T15:00:00.000Z",
+        "end": "2020-11-12T00:00:00.000Z",
+        "category": "time",
+        "location": "우리집",
+        "raw": {
+            "class": ""
+        },
+        "state": null
+    }
+]
 ```
 
-`status 400` >   
+`status 400` > request body 에러  
+`status 409` > 스케쥴 찾을 수 없음 Conflict  
 `status 500` > 서버 에러 Internal Server Error 
 
   
@@ -526,22 +549,33 @@ PUT /api/schedule/:schedulesId
 DELETE /api/schedule/:scheduleId
 ```  
 - Request
-```json
-{
 
-}
-```
 
 - Response
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": 0
+    },
+    {
+        "id": "1",
+        "calendarId": 1,
+        "title": "테스트 일정인데요 수정했어요",
+        "isAllDay": null,
+        "start": "2020-10-31T15:00:00.000Z",
+        "end": "2020-11-12T00:00:00.000Z",
+        "category": "time",
+        "location": "우리집",
+        "raw": {
+            "class": ""
+        },
+        "state": null
+    }
+]
 ```
-
-`status 400` >   
+    
 `status 500` > 서버 에러 Internal Server Error 
 
   
