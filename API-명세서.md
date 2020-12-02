@@ -224,12 +224,43 @@ POST /api/calendars
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": "dday",
+        "name": "D-Day",
+        "color": "#ffffff",
+        "bgColor": "#B291FF",
+        "dragBgColor": "#B291FF",
+        "borderColor": "#B291FF"
+    },
+    {
+        "id": "0",
+        "name": "기념일",
+        "color": "#ffffff",
+        "bgColor": "#ff838d",
+        "dragBgColor": "#ff838d",
+        "borderColor": "#ff838d"
+    },
+    {
+        "id": "1",
+        "name": "데이트",
+        "color": "#ffffff",
+        "bgColor": "#00a9ff",
+        "dragBgColor": "#00a9ff",
+        "borderColor": "#00a9ff"
+    },
+    {
+        "id": "2",
+        "name": "filter test",
+        "color": "#ffffff",
+        "bgColor": "#1d2c40",
+        "dragBgColor": "#1d2c40",
+        "borderColor": "#1d2c40"
+    }
+]
 ```
 
-`status 400` > 
+`status 400` > request body 에러
 `status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 리스트 조회
@@ -239,48 +270,50 @@ GET /api/calendars
 ```  
 
 - Request
-```json
-{
-
-}
-```
+GET방식
 
 - Response
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": "dday",
+        "name": "D-Day",
+        "color": "#ffffff",
+        "bgColor": "#B291FF",
+        "dragBgColor": "#B291FF",
+        "borderColor": "#B291FF"
+    },
+    {
+        "id": "0",
+        "name": "기념일",
+        "color": "#ffffff",
+        "bgColor": "#ff838d",
+        "dragBgColor": "#ff838d",
+        "borderColor": "#ff838d"
+    },
+    {
+        "id": "1",
+        "name": "데이트",
+        "color": "#ffffff",
+        "bgColor": "#00a9ff",
+        "dragBgColor": "#00a9ff",
+        "borderColor": "#00a9ff"
+    },
+    {
+        "id": "2",
+        "name": "filter test",
+        "color": "#ffffff",
+        "bgColor": "#1d2c40",
+        "dragBgColor": "#1d2c40",
+        "borderColor": "#1d2c40"
+    }
+]
 ```
 
-`status 400` > 
 `status 500` > 서버 에러 Internal Server Error 
 
-  
-## 캘린더 필터 조회
-
-```javascript
-GET /api/calendars/:calendarsId
-```  
-- Request
-```json
-{
-
-}
-```
-
-- Response
-
-`status 200` > 성공
-```json
-{
-
-}
-```
-
-`status 400` > 
-`status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 수정
 
@@ -290,7 +323,8 @@ PUT /api/calendars/:calendarsId
 - Request
 ```json
 {
-
+    "name": "수정됨",
+    "bgColor": "#F2EC91"
 }
 ```
 
@@ -298,12 +332,44 @@ PUT /api/calendars/:calendarsId
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": "dday",
+        "name": "D-Day",
+        "color": "#ffffff",
+        "bgColor": "#B291FF",
+        "dragBgColor": "#B291FF",
+        "borderColor": "#B291FF"
+    },
+    {
+        "id": "0",
+        "name": "기념일",
+        "color": "#ffffff",
+        "bgColor": "#ff838d",
+        "dragBgColor": "#ff838d",
+        "borderColor": "#ff838d"
+    },
+    {
+        "id": "1",
+        "name": "데이트",
+        "color": "#ffffff",
+        "bgColor": "#00a9ff",
+        "dragBgColor": "#00a9ff",
+        "borderColor": "#00a9ff"
+    },
+    {
+        "id": "2",
+        "name": "수정됨",
+        "color": "#ffffff",
+        "bgColor": "#F2EC91",
+        "dragBgColor": "#F2EC91",
+        "borderColor": "#F2EC91"
+    }
+]
 ```
 
-`status 400` > 
+`status 400` > request body 에러
+`status 409` > 수정할 필터 인덱스 없음 Conflict
 `status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 삭제
@@ -313,22 +379,41 @@ DELETE /api/calendars/:calendarsId
 ```  
   
 - Request
-```json
-{
 
-}
-```
 
 - Response
 
 `status 200` > 성공
 ```json
-{
-
-}
+[
+    {
+        "id": "dday",
+        "name": "D-Day",
+        "color": "#ffffff",
+        "bgColor": "#B291FF",
+        "dragBgColor": "#B291FF",
+        "borderColor": "#B291FF"
+    },
+    {
+        "id": 0,
+        "name": "기념일",
+        "color": "#ffffff",
+        "bgColor": "#ff838d",
+        "dragBgColor": "#ff838d",
+        "borderColor": "#ff838d"
+    },
+    {
+        "id": 1,
+        "name": "데이트",
+        "color": "#ffffff",
+        "bgColor": "#00a9ff",
+        "dragBgColor": "#00a9ff",
+        "borderColor": "#00a9ff"
+    }
+]
 ```
 
-`status 400` > 
+`status 409` > 삭제할 필터 인덱스 없음 Conflict
 `status 500` > 서버 에러 Internal Server Error 
 
 ---  
