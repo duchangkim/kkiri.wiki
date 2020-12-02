@@ -3,8 +3,6 @@
     * [가입](#가입)
     * [로그인](#로그인)
     * [로그아웃](#로그아웃)
-    * [정보수정](#정보수정)
-    * [로그인 체크](#로그인-체크)
     * [탈퇴](#탈퇴)
 - [코드](#코드)
     * [코드로 상대방 찾기](#코드로-상대방-찾기)
@@ -21,14 +19,12 @@
     * [스케쥴 조회](#스케쥴-조회)
     * [스케쥴 수정](#스케쥴-수정)
     * [스케쥴 삭제](#스케쥴-삭제)
-- [디데이](#디데이)
-    * [디데이 추가](#디데이-추가)
-    * [디데이 리스트 조회](#디데이-리스트-조회)
-    * [디데이 조회](#디데이-조회)
-    * [디데이 수정](#디데이-수정)
-    * [디데이 삭제](#디데이-삭제)
 - [앨범](#앨범)
-
+    * [사진,동영상 추가](#사진동영상-추가)
+    * [앨범 리스트 조회](#앨범-리스트-조회)
+    * [사진,동영상 조회](#사진동영상-조회)
+    * [사진,동영상 좋아요](#사진동영상-좋아요)
+    * [사진,동영상 삭제](#사진동영상-삭제)
 ---
 
 # 회원
@@ -61,7 +57,7 @@ POST /api/auth/register
     "position": {
         "latitude": 37.499771,
         "longitude": 127.035168
-    }
+    },
     "mainSetting": {
         "coupleBackground": "",
         "coupleProfile1": "",
@@ -81,6 +77,10 @@ POST /api/auth/register
 
 ## 로그인
 
+```javascript
+POST /api/auth/login
+```
+
 - Request
 
 ```json
@@ -94,14 +94,13 @@ POST /api/auth/register
 `status 200` > 로그인 성공
 ```json
 {
-    {
     "updated_at": null,
     "coupleId": 1234567,
     "getTogetherDate": null,
     "position": {
         "latitude": 37.499771,
         "longitude": 127.035168
-    }
+    },
     "mainSetting": {
         "coupleBackground": "",
         "coupleProfile1": "",
@@ -128,7 +127,18 @@ POST /api/auth/register
     "error" : "wrong password"
 }
 ``` 
-  
+
+## 로그아웃
+
+```javascript
+POST /api/auth/logout
+```
+
+- Request
+  없음
+- Response
+  없음 (jwt 제거의 기능)
+
 ---  
 
 # 코드
@@ -200,24 +210,101 @@ POST /api/code/create
 ```javascript
 POST /api/calendars
 ```  
+
+- Request
+```json
+{
+    "name": "filter test",
+    "color": "#ffffff",
+    "bgColor": "#1d2c40"
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 리스트 조회
 
 ```javascript
 GET /api/calendars
 ```  
+
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
   
 ## 캘린더 필터 조회
 
 ```javascript
 GET /api/calendars/:calendarsId
 ```  
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 수정
 
 ```javascript
 PUT /api/calendars/:calendarsId
 ```  
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
   
 ## 캘린더 필터 삭제
 
@@ -225,6 +312,25 @@ PUT /api/calendars/:calendarsId
 DELETE /api/calendars/:calendarsId
 ```  
   
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
 ---  
   
 # 스케쥴
@@ -234,6 +340,25 @@ DELETE /api/calendars/:calendarsId
 ```javascript
 POST /api/schedule
 ```  
+
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
   
 ## 스케쥴 리스트 조회
 
@@ -241,22 +366,98 @@ POST /api/schedule
 GET /api/schedule
 ```  
   
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
 ## 스케쥴 조회
 
 ```javascript
 GET /api/schedule/:scheduleId
 ```  
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
   
 ## 스케쥴 수정
 
 ```javascript
 PUT /api/schedule/:schedulesId
 ```  
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
   
 ## 스케쥴 삭제
 
 ```javascript
 DELETE /api/schedule/:scheduleId
 ```  
+- Request
+```json
+{
+
+}
+```
+
+- Response
+
+`status 200` > 성공
+```json
+{
+
+}
+```
+
+`status 400` > 
+`status 500` > 서버 에러 Internal Server Error 
+
   
 ---  
